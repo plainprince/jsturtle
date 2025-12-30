@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSturtle - Simple Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            display: block;
+            margin: 20px auto;
+        }
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JSturtle - Simple Example</h1>
+        <p>This is a simple example showing basic turtle graphics functionality.</p>
+        
+        <canvas id="turtleCanvas" width="600" height="400"></canvas>
+        
+        <div class="controls">
+            <button onclick="drawSquare()">Draw Square</button>
+            <button onclick="drawTriangle()">Draw Triangle</button>
+            <button onclick="drawSpiral()">Draw Spiral</button>
+            <button onclick="drawFlower()">Draw Flower</button>
+            <button onclick="clearCanvas()">Clear</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { createTurtleCanvas } from '../src/index.js';
+
+        // Create turtle canvas
+        const canvas = createTurtleCanvas('turtleCanvas');
+        
+        // Make functions global for buttons
+        window.drawSquare = () => {
+            canvas.clear();
+            canvas.setPenColor('blue').setPenWidth(3);
+            canvas.goto(250, 150);
+            
+            for (let i = 0; i < 4; i++) {
+                canvas.forward(100).right(90);
+            }
+        };
+
+        window.drawTriangle = () => {
+            canvas.clear();
+            canvas.setPenColor('red').setPenWidth(3);
+            canvas.goto(300, 250);
+            
+            for (let i = 0; i < 3; i++) {
+                canvas.forward(120).right(120);
+            }
+        };
+
+        window.drawSpiral = () => {
+            canvas.clear();
+            canvas.setPenColor('green').setPenWidth(2);
+            canvas.goto(300, 200);
+            
+            for (let i = 0; i < 50; i++) {
+                canvas.forward(i * 2).right(90);
+            }
+        };
+
+        window.drawFlower = () => {
+            canvas.clear();
+            canvas.goto(300, 200);
+            
+            for (let i = 0; i < 36; i++) {
+                canvas.setPenHue(i * 10).setPenWidth(2);
+                canvas.circle(30);
+                canvas.right(10);
+            }
+        };
+
+        window.clearCanvas = () => {
+            canvas.clear();
+        };
+
+        // Draw initial square
+        drawSquare();
+    </script>
+</body>
+</html>

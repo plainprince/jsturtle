@@ -1,0 +1,24 @@
+{
+  "name": "jsturtle",
+  "version": "1.0.0",
+  "description": "A comprehensive JavaScript turtle graphics library with multiple turtle support, advanced color systems, and texture support",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch test/index.html",
+    "build": "bun build src/index.js --outdir=dist --minify",
+    "test": "bun run test/test.js"
+  },
+  "keywords": [
+    "turtle",
+    "graphics",
+    "canvas",
+    "drawing",
+    "animation",
+    "education"
+  ],
+  "author": "plainprince",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

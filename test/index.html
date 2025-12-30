@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSturtle - Test Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .demo-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .demo-section h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.5em;
+        }
+
+        .canvas-container {
+            text-align: center;
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        canvas {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #4facfe;
+        }
+
+        .feature-card h4 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JSturtle Graphics Library</h1>
+            <p>A comprehensive JavaScript turtle graphics library with advanced features</p>
+        </div>
+
+        <div class="content">
+            <!-- Basic Drawing Demo -->
+            <div class="demo-section">
+                <h2>1. Basic Drawing</h2>
+                <div class="info-box">
+                    <h3>Features Demonstrated:</h3>
+                    <ul>
+                        <li>Basic movement (forward, backward, left, right)</li>
+                        <li>Pen control (up/down)</li>
+                        <li>Simple shapes</li>
+                    </ul>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="basicCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button onclick="basicSquare()">Draw Square</button>
+                    <button onclick="basicTriangle()">Draw Triangle</button>
+                    <button onclick="basicSpiral()">Draw Spiral</button>
+                    <button onclick="clearBasic()">Clear</button>
+                </div>
+            </div>
+
+            <!-- Color System Demo -->
+            <div class="demo-section">
+                <h2>2. Advanced Color System</h2>
+                <div class="info-box">
+                    <h3>Features Demonstrated:</h3>
+                    <ul>
+                        <li>HSL, RGB, and hex color support</li>
+                        <li>Direct hue, saturation, lightness control</li>
+                        <li>Color transitions</li>
+                    </ul>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="colorCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button onclick="colorSpectrum()">Color Spectrum</button>
+                    <button onclick="hueTransition()">Hue Transition</button>
+                    <button onclick="saturationDemo()">Saturation Demo</button>
+                    <button onclick="clearColor()">Clear</button>
+                </div>
+            </div>
+
+            <!-- Multiple Turtles Demo -->
+            <div class="demo-section">
+                <h2>3. Multiple Turtles</h2>
+                <div class="info-box">
+                    <h3>Features Demonstrated:</h3>
+                    <ul>
+                        <li>Multiple turtles running simultaneously</li>
+                        <li>Different colors and behaviors</li>
+                        <li>Independent movement</li>
+                        <li>Turtle deletion while preserving drawings</li>
+                    </ul>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="multiCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button onclick="multiTurtleDemo()">Multi-Turtle Dance</button>
+                    <button onclick="turtleRace()">Turtle Race</button>
+                    <button onclick="turtleDeletionDemo()">Turtle Deletion Demo</button>
+                    <button onclick="clearMulti()">Clear</button>
+                </div>
+            </div>
+
+            <!-- Advanced Features Demo -->
+            <div class="demo-section">
+                <h2>4. Advanced Features</h2>
+                <div class="info-box">
+                    <h3>Features Demonstrated:</h3>
+                    <ul>
+                        <li>Background colors and textures</li>
+                        <li>Pen width variations</li>
+                        <li>Goto and glide animations</li>
+                        <li>Custom turtle appearance</li>
+                    </ul>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="advancedCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button onclick="backgroundDemo()">Background Demo</button>
+                    <button onclick="penWidthDemo()">Pen Width Demo</button>
+                    <button onclick="glideDemo()">Glide Animation</button>
+                    <button onclick="clearAdvanced()">Clear</button>
+                </div>
+            </div>
+
+            <!-- Animation Delay Demo -->
+            <div class="demo-section">
+                <h2>5. Animation Delay Control</h2>
+                <div class="info-box">
+                    <h3>Features Demonstrated:</h3>
+                    <ul>
+                        <li>Animation delay on/off (defaults to on)</li>
+                        <li>Customizable delay timing</li>
+                        <li>Smooth step-by-step drawing</li>
+                        <li>setTimeout-based timing control</li>
+                    </ul>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="delayCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button onclick="slowSquare()">Slow Square (100ms)</button>
+                    <button onclick="fastSquare()">Fast Square (10ms)</button>
+                    <button onclick="instantSquare()">Instant Square (no delay)</button>
+                    <button onclick="animatedSpiral()">Animated Spiral</button>
+                    <button onclick="clearDelay()">Clear</button>
+                </div>
+            </div>
+
+            <!-- API Examples -->
+            <div class="demo-section">
+                <h2>6. API Examples</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Basic Setup</h4>
+                        <div class="code-example">import { createTurtleCanvas } from './jsturtle/src/index.js';
+
+const canvas = createTurtleCanvas('myCanvas');
+canvas.forward(100).right(90).forward(100);</div>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Multiple Turtles</h4>
+                        <div class="code-example">const turtle1 = canvas.createTurtle('red', { 
+    penColor: 'red', 
+    x: 100, 
+    y: 100 
+});
+const turtle2 = canvas.createTurtle('blue', { 
+    penColor: 'blue', 
+    x: 200, 
+    y: 100 
+});</div>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Color Control</h4>
+                        <div class="code-example">canvas.setPenColor('#ff0000');
+canvas.setPenHue(120);
+canvas.setPenSaturation(80);
+canvas.setPenColor({ r: 255, g: 0, b: 0 });</div>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Animation</h4>
+                        <div class="code-example">await turtle.glideTo(300, 200, 2000);
+turtle.circle(50);
+turtle.goto(0, 0);</div>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Animation Delay</h4>
+                        <div class="code-example">// Enable delay (default: on)
+canvas.enableAnimationDelay();
+canvas.setDelayTime(100); // 100ms delay
+
+// Disable for instant drawing
+canvas.disableAnimationDelay();</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Overview -->
+            <div class="demo-section">
+                <h2>7. Complete Feature List</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Color System</h4>
+                        <ul>
+                            <li>HSL, RGB, hex support</li>
+                            <li>Direct hue/saturation control</li>
+                            <li>Named colors</li>
+                            <li>Color transitions</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Multiple Turtles</h4>
+                        <ul>
+                            <li>Unlimited turtle instances</li>
+                            <li>Independent properties</li>
+                            <li>Simultaneous animation</li>
+                            <li>Easy management</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Pen Control</h4>
+                        <ul>
+                            <li>Variable pen width</li>
+                            <li>Pen up/down states</li>
+                            <li>Color changes</li>
+                            <li>Drawing trails</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Movement & Animation</h4>
+                        <ul>
+                            <li>Goto coordinates</li>
+                            <li>Glide animations</li>
+                            <li>Step-by-step movement</li>
+                            <li>Rotation control</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Backgrounds</h4>
+                        <ul>
+                            <li>Solid colors</li>
+                            <li>Image textures</li>
+                            <li>SVG/PNG/JPG support</li>
+                            <li>Dynamic changes</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Customization</h4>
+                        <ul>
+                            <li>Turtle appearance</li>
+                            <li>Custom textures</li>
+                            <li>Size control</li>
+                            <li>Visibility toggle</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Animation Delay</h4>
+                        <ul>
+                            <li>Step-by-step drawing</li>
+                            <li>Customizable timing</li>
+                            <li>Enable/disable control</li>
+                            <li>setTimeout-based delays</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { createTurtleCanvas } from '../src/index.js';
+
+        // Initialize canvases
+        const basicCanvas = createTurtleCanvas('basicCanvas');
+        const colorCanvas = createTurtleCanvas('colorCanvas');
+        const multiCanvas = createTurtleCanvas('multiCanvas');
+        const advancedCanvas = createTurtleCanvas('advancedCanvas');
+        const delayCanvas = createTurtleCanvas('delayCanvas');
+
+        // Make functions global for button onclick
+        window.basicSquare = async () => {
+            basicCanvas.clear();
+            await basicCanvas.goto(250, 150);
+            for (let i = 0; i < 4; i++) {
+                await basicCanvas.forward(100);
+                await basicCanvas.right(90);
+            }
+        };
+
+        window.basicTriangle = async () => {
+            basicCanvas.clear();
+            await basicCanvas.goto(250, 200);
+            for (let i = 0; i < 3; i++) {
+                await basicCanvas.forward(100);
+                await basicCanvas.right(120);
+            }
+        };
+
+        window.basicSpiral = async () => {
+            basicCanvas.clear();
+            await basicCanvas.goto(300, 200);
+            for (let i = 0; i < 50; i++) {
+                await basicCanvas.forward(i * 2);
+                await basicCanvas.right(90);
+            }
+        };
+
+        window.clearBasic = () => basicCanvas.clear();
+
+        window.colorSpectrum = async () => {
+            try {
+                colorCanvas.clear();
+                colorCanvas.disableAnimationDelay();
+                
+                const turtle = colorCanvas.getActiveTurtle();
+                if (!turtle) {
+                    console.error('No active turtle for color spectrum');
+                    return;
+                }
+                
+                await turtle.goto(300, 200); // Center
+                turtle.setPenWidth(4);
+                
+                // Draw a color spectrum circle with vibrant colors
+                const radius = 80;
+                const steps = 72; // 5-degree increments for smoother color transition
+                
+                // Start at the first position
+                turtle.setPenHue(0); // Start with red
+                turtle.setPenSaturation(100); // Full saturation
+                turtle.setPenLightness(50); // Medium lightness for vibrant colors
+                
+                const startX = 300 + Math.cos(0) * radius;
+                const startY = 200 + Math.sin(0) * radius;
+                await turtle.goto(startX, startY);
+                
+                for (let i = 1; i <= steps; i++) {
+                    const angle = (i * 360 / steps) * Math.PI / 180;
+                    const hue = i * 360 / steps;
+                    
+                    turtle.setPenHue(hue);
+                    
+                    const x = 300 + Math.cos(angle) * radius;
+                    const y = 200 + Math.sin(angle) * radius;
+                    
+                    await turtle.goto(x, y);
+                }
+                
+                // Reset to default black color after demo
+                turtle.setPenColor('#000000');
+                turtle.setPenWidth(1);
+                
+            } catch (error) {
+                console.error('Error in colorSpectrum:', error);
+            }
+        };
+
+        window.hueTransition = async () => {
+            try {
+                colorCanvas.clear();
+                colorCanvas.disableAnimationDelay();
+                
+                const turtle = colorCanvas.getActiveTurtle();
+                if (!turtle) {
+                    console.error('No active turtle for hue transition');
+                    return;
+                }
+                
+                const centerX = 300;
+                const centerY = 200;
+                turtle.setPenWidth(3);
+                turtle.setPenSaturation(100); // Full saturation for vibrant colors
+                turtle.setPenLightness(50); // Medium lightness
+                
+                // Draw concentric circles with hue transition
+                for (let radius = 20; radius <= 100; radius += 20) {
+                    const hue = ((radius - 20) / 80) * 360; // 0 to 360 degrees
+                    turtle.setPenHue(hue);
+                    
+                    // Draw circle by moving around the circumference
+                    const steps = Math.max(36, Math.floor(radius / 2));
+                    
+                    // Start at rightmost point of circle
+                    await turtle.goto(centerX + radius, centerY);
+                    
+                    for (let i = 1; i <= steps; i++) {
+                        const angle = (i * 2 * Math.PI) / steps;
+                        const x = centerX + Math.cos(angle) * radius;
+                        const y = centerY + Math.sin(angle) * radius;
+                        await turtle.goto(x, y);
+                    }
+                }
+                
+                // Reset to default black color after demo
+                turtle.setPenColor('#000000');
+                turtle.setPenWidth(1);
+                
+            } catch (error) {
+                console.error('Error in hueTransition:', error);
+            }
+        };
+
+        window.saturationDemo = async () => {
+            try {
+                colorCanvas.clear();
+                colorCanvas.disableAnimationDelay();
+                
+                const turtle = colorCanvas.getActiveTurtle();
+                if (!turtle) {
+                    console.error('No active turtle for saturation demo');
+                    return;
+                }
+                
+                const centerX = 300;
+                const centerY = 200;
+                turtle.setPenWidth(3);
+                turtle.setPenHue(240); // Blue hue
+                turtle.setPenLightness(50); // Medium lightness
+                
+                // Draw concentric circles with saturation transition from gray to vibrant
+                for (let radius = 20; radius <= 100; radius += 20) {
+                    const saturation = ((radius - 20) / 80) * 100; // 0 to 100%
+                    turtle.setPenSaturation(saturation);
+                    
+                    // Draw circle by moving around the circumference
+                    const steps = Math.max(36, Math.floor(radius / 2));
+                    
+                    // Start at rightmost point of circle
+                    await turtle.goto(centerX + radius, centerY);
+                    
+                    for (let i = 1; i <= steps; i++) {
+                        const angle = (i * 2 * Math.PI) / steps;
+                        const x = centerX + Math.cos(angle) * radius;
+                        const y = centerY + Math.sin(angle) * radius;
+                        await turtle.goto(x, y);
+                    }
+                }
+                
+                // Reset to default black color after demo
+                turtle.setPenColor('#000000');
+                turtle.setPenWidth(1);
+                
+            } catch (error) {
+                console.error('Error in saturationDemo:', error);
+            }
+        };
+
+        window.clearColor = () => colorCanvas.clear();
+
+        window.multiTurtleDemo = async () => {
+            try {
+                multiCanvas.clear();
+                
+                // Remove any existing turtles first
+                multiCanvas.getAllTurtles().forEach(turtle => {
+                    multiCanvas.removeTurtle(turtle.id);
+                });
+                
+                const turtle1 = multiCanvas.createTurtle('red', { 
+                    penColor: 'red', 
+                    x: 200, 
+                    y: 200,
+                    turtleColor: 'red'
+                });
+                const turtle2 = multiCanvas.createTurtle('blue', { 
+                    penColor: 'blue', 
+                    x: 400, 
+                    y: 200,
+                    turtleColor: 'blue'
+                });
+                
+                // Verify turtles have glideTo method
+                if (typeof turtle1.glideTo !== 'function') {
+                    console.error('turtle1.glideTo is not a function');
+                    return;
+                }
+                if (typeof turtle2.glideTo !== 'function') {
+                    console.error('turtle2.glideTo is not a function');
+                    return;
+                }
+                
+                console.log('Starting multi-turtle dance...');
+                
+                // Create circular dance pattern - turtles move in opposite directions
+                const centerX = 300;
+                const centerY = 200;
+                const radius = 80;
+                const steps = 12; // Number of dance steps around the circle
+                
+                for (let i = 0; i < steps; i++) {
+                    const angle1 = (i * 360 / steps) * Math.PI / 180; // Red turtle angle
+                    const angle2 = ((i + steps/2) * 360 / steps) * Math.PI / 180; // Blue turtle opposite
+                    
+                    // Calculate positions for circular movement
+                    const x1 = centerX + Math.cos(angle1) * radius;
+                    const y1 = centerY + Math.sin(angle1) * radius;
+                    const x2 = centerX + Math.cos(angle2) * radius;
+                    const y2 = centerY + Math.sin(angle2) * radius;
+                    
+                    console.log(`Dance step ${i + 1}: Red turtle to (${Math.round(x1)}, ${Math.round(y1)}), Blue turtle to (${Math.round(x2)}, ${Math.round(y2)})`);
+                    
+                    // Both turtles glide to their positions simultaneously (opposite directions)
+                    const glide1 = turtle1.glideTo(x1, y1, 600);
+                    const glide2 = turtle2.glideTo(x2, y2, 600);
+                    
+                    // Wait for both to complete
+                    await Promise.all([glide1, glide2]);
+                    
+                    // Small pause between moves
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                
+                // Return to starting positions
+                console.log('Returning to start positions...');
+                const returnGlide1 = turtle1.glideTo(200, 200, 800);
+                const returnGlide2 = turtle2.glideTo(400, 200, 800);
+                await Promise.all([returnGlide1, returnGlide2]);
+                
+                console.log('Multi-turtle dance completed!');
+                
+            } catch (error) {
+                console.error('Error in multiTurtleDemo:', error);
+            }
+        };
+
+        window.turtleRace = async () => {
+            try {
+                multiCanvas.clear();
+                
+                // Remove any existing turtles first
+                multiCanvas.getAllTurtles().forEach(turtle => {
+                    multiCanvas.removeTurtle(turtle.id);
+                });
+                
+                const colors = ['red', 'blue', 'green', 'orange', 'purple'];
+                const turtles = [];
+                
+                // Create racing turtles
+                for (let i = 0; i < 5; i++) {
+                    const turtle = multiCanvas.createTurtle(`racer${i}`, {
+                        penColor: colors[i],
+                        turtleColor: colors[i],
+                        x: 50,
+                        y: 80 + i * 60,
+                        penWidth: 3
+                    });
+                    turtles.push(turtle);
+                }
+                
+                console.log('Starting turtle race...');
+                
+                // Race to the finish line
+                const finishLine = 550;
+                let raceFinished = false;
+                
+                while (!raceFinished) {
+                    // Move each turtle a random distance
+                    const movePromises = turtles.map(async (turtle) => {
+                        if (turtle.getX() < finishLine) {
+                            const distance = Math.random() * 8 + 2; // 2-10 pixels
+                            await turtle.glideTo(turtle.getX() + distance, turtle.getY(), 100);
+                        }
+                    });
+                    
+                    // Wait for all turtles to complete their moves
+                    await Promise.all(movePromises);
+                    
+                    // Check if any turtle reached the finish line
+                    raceFinished = turtles.some(turtle => turtle.getX() >= finishLine);
+                    
+                    // Small delay between race steps
+                    await new Promise(resolve => setTimeout(resolve, 150));
+                }
+                
+                // Find the winner
+                const winner = turtles.find(turtle => turtle.getX() >= finishLine);
+                console.log(`Winner: ${winner.id} (${winner.turtleColor.toString()})`);
+                
+            } catch (error) {
+                console.error('Error in turtleRace:', error);
+            }
+        };
+
+        window.turtleDeletionDemo = async () => {
+            multiCanvas.clear();
+            
+            const colors = ['red', 'blue', 'green', 'orange', 'purple'];
+            const turtles = [];
+            
+            // Create multiple turtles
+            for (let i = 0; i < 5; i++) {
+                const turtle = multiCanvas.createTurtle(`deleteTurtle${i}`, {
+                    penColor: colors[i],
+                    turtleColor: colors[i],
+                    x: 100 + i * 100,
+                    y: 200,
+                    penWidth: 2
+                });
+                turtles.push(turtle);
+            }
+            
+            // Each turtle draws a small pattern
+            for (const turtle of turtles) {
+                for (let j = 0; j < 4; j++) {
+                    await turtle.forward(30);
+                    await turtle.right(90);
+                }
+                // Small delay between turtles
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+            
+            // Wait a moment to show all turtles
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Delete turtles one by one from right to left
+            for (let i = turtles.length - 1; i >= 0; i--) {
+                const turtle = turtles[i];
+                console.log(`Deleting turtle: ${turtle.id}`);
+                multiCanvas.removeTurtle(turtle.id);
+                
+                // Wait to show the deletion effect
+                await new Promise(resolve => setTimeout(resolve, 800));
+            }
+            
+            console.log('All turtles deleted! Only drawings remain.');
+        };
+
+        window.clearMulti = () => multiCanvas.clear();
+
+        window.backgroundDemo = async () => {
+            advancedCanvas.setBackgroundColor('#e3f2fd');
+            advancedCanvas.clear();
+            advancedCanvas.setPenColor('#1976d2').setPenWidth(3);
+            await advancedCanvas.goto(300, 200);
+            advancedCanvas.circle(50);
+        };
+
+        window.penWidthDemo = async () => {
+            advancedCanvas.clear();
+            await advancedCanvas.goto(100, 200);
+            for (let i = 1; i <= 10; i++) {
+                advancedCanvas.setPenWidth(i);
+                await advancedCanvas.forward(50);
+                advancedCanvas.penup();
+                await advancedCanvas.forward(10);
+                advancedCanvas.pendown();
+            }
+        };
+
+        window.glideDemo = async () => {
+            advancedCanvas.clear();
+            const turtle = advancedCanvas.getActiveTurtle();
+            await turtle.goto(50, 50);
+            
+            await turtle.glideTo(550, 50, 1000);
+            await turtle.glideTo(550, 350, 1000);
+            await turtle.glideTo(50, 350, 1000);
+            await turtle.glideTo(50, 50, 1000);
+        };
+
+        window.clearAdvanced = () => advancedCanvas.clear();
+
+        // Animation delay demos
+        window.slowSquare = async () => {
+            delayCanvas.clear();
+            delayCanvas.enableAnimationDelay().setDelayTime(100);
+            await delayCanvas.goto(250, 150);
+            
+            for (let i = 0; i < 4; i++) {
+                await delayCanvas.forward(100);
+                await delayCanvas.right(90);
+            }
+        };
+
+        window.fastSquare = async () => {
+            delayCanvas.clear();
+            delayCanvas.enableAnimationDelay().setDelayTime(10);
+            await delayCanvas.goto(250, 150);
+            
+            for (let i = 0; i < 4; i++) {
+                await delayCanvas.forward(100);
+                await delayCanvas.right(90);
+            }
+        };
+
+        window.instantSquare = async () => {
+            delayCanvas.clear();
+            delayCanvas.disableAnimationDelay();
+            await delayCanvas.goto(250, 150);
+            
+            for (let i = 0; i < 4; i++) {
+                await delayCanvas.forward(100);
+                await delayCanvas.right(90);
+            }
+        };
+
+        window.animatedSpiral = async () => {
+            delayCanvas.clear();
+            delayCanvas.enableAnimationDelay().setDelayTime(50);
+            await delayCanvas.goto(300, 200);
+            
+            for (let i = 0; i < 30; i++) {
+                delayCanvas.setPenHue(i * 12);
+                await delayCanvas.forward(i * 3);
+                await delayCanvas.right(90);
+            }
+        };
+
+        window.clearDelay = () => delayCanvas.clear();
+
+        // Initial demos
+        basicSquare();
+        colorSpectrum();
+        multiTurtleDemo();
+        backgroundDemo();
+        slowSquare(); // Show delay demo initially
+    </script>
+</body>
+</html>
